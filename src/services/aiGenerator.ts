@@ -946,6 +946,9 @@ export async function generateCharacterImage(params: {
         model,
         prompt,
         images: allImageRefs.map((ref) => ({ image_url: ref })),
+        // Prefer base64 output so the browser does not have to fetch cross-origin image URLs
+        // (some upstream image hosts omit Access-Control-Allow-Origin, causing "Failed to fetch").
+        response_format: 'b64_json',
       }
       if (size !== 'auto') payload.size = size
       if (g.quality !== 'auto') payload.quality = g.quality
@@ -972,6 +975,7 @@ export async function generateCharacterImage(params: {
       const fd = new FormData()
       fd.append('model', model)
       fd.append('prompt', prompt)
+      fd.append('response_format', 'b64_json')
       allImageRefs.forEach((du, i) => {
         fd.append('image[]', dataUrlToBlob(du), `ref_${i + 1}.png`)
       })

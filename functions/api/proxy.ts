@@ -22,6 +22,8 @@ const DEFAULT_ALLOWED_ORIGINS = [
   'https://generativelanguage.googleapis.com', // Google Gemini
   'https://api.openai.com', // OpenAI
   'https://api.pixai.art', // PixAI
+  'https://api.0576.us.kg', // 自定义 OpenAI 兼容网关
+  'https://mengmaai.pro', // 结果图存储（图片无 CORS 头时供同源兜底下载）
 ]
 
 function matchOriginRule(target: URL, rawRule: string): boolean {
